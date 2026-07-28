@@ -1,6 +1,6 @@
 {
   "name": "@kapso/workflows",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Boring TypeScript graph builder for Kapso workflows",
   "type": "module",
   "main": "./dist/index.js",
@@ -19,7 +19,15 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "check": "bun run build && bun test",
-    "test": "bun test"
+    "test": "bun test",
+    "prepublishOnly": "bun run check"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gokapso/kapso-workflows.git"
   },
   "license": "MIT",
   "devDependencies": {
