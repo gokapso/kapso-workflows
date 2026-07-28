@@ -313,7 +313,7 @@ describe('Workflow', () => {
         type: 'decide',
       })
       .addNode('agent', {
-        enabledDefaultTools: ['get_whatsapp_context', 'complete_task'],
+        enabledDefaultTools: ['get_whatsapp_context', 'contact_conversations', 'complete_task', 'emit_event'],
         functionTools: [
           {
             description: 'Lookup order',
@@ -356,7 +356,7 @@ describe('Workflow', () => {
       provider_model_name: 'gpt-5-mini',
     });
     expect(configs.agent).toMatchObject({
-      enabled_default_tools: ['get_whatsapp_context', 'complete_task'],
+      enabled_default_tools: ['get_whatsapp_context', 'contact_conversations', 'complete_task', 'emit_event'],
       flow_agent_function_tools: [
         {
           description: 'Lookup order',
@@ -601,6 +601,17 @@ describe('Workflow', () => {
       'list_row_title_too_long',
       'list_row_description_too_long',
     ]);
+  });
+
+  it('accepts contact_conversations and emit_event as agent default tools', () => {
+    const workflow = workflowWithStart('agent-default-tools');
+
+    workflow.addNode('agent', {
+      enabledDefaultTools: ['contact_conversations', 'emit_event'],
+      type: 'agent',
+    });
+
+    expect(workflow.validate().errors).toEqual([]);
   });
 
   it('rejects invalid Project Event triggers and emit_event nodes', () => {
