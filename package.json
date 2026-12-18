@@ -1,7 +1,8 @@
 {
   "name": "@kapso/workflows",
   "version": "0.3.1",
-  "description": "Boring TypeScript graph builder for Kapso workflows",
+  "description": "Define Kapso workflows in TypeScript for WhatsApp messages and other project events.",
+  "homepage": "https://docs.kapso.ai/docs/workflows/build-locally",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
