@@ -4,6 +4,8 @@ Small TypeScript library for authoring Kapso workflows as code.
 
 It builds a graph, validates obvious mistakes, and compiles to the same source shape used by `kapso pull` and `kapso push`.
 
+[Kapso](https://kapso.com) provides a WhatsApp API for developers. See [Build locally](https://docs.kapso.ai/docs/workflows/build-locally) to deploy workflows with the Kapso CLI.
+
 ```ts
 import { START, Workflow } from "@kapso/workflows";
 
